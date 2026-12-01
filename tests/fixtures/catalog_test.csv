@@ -1,0 +1,13 @@
+id,key,name_tr,category,unit,price_tl,open_images_class,fruitdet_class,target_open,target_own
+0,apple,Elma,meyve,adet,9.00,Apple,apple,100,60
+1,banana,Muz,meyve,adet,12.50,Banana,banana,100,60
+2,orange,Portakal,meyve,adet,8.50,Orange,orange,100,60
+3,lemon,Limon,meyve,adet,6.00,Lemon,lemon,100,60
+4,tomato,Domates,sebze,adet,7.00,Tomato,tomato,100,60
+5,potato,Patates,sebze,adet,5.00,Potato,,100,60
+6,cucumber,Salatalık,sebze,adet,6.50,Cucumber,,100,60
+7,bell_pepper,Dolmalık biber,sebze,adet,5.50,Bell pepper,pepper,100,60
+8,carrot,Havuç,sebze,adet,4.00,Carrot,carrot,100,60
+9,bread,Ekmek,fırın,adet,15.00,Bread,,100,100
+10,simit,Simit,fırın,adet,20.00,Bagel,,50,100
+11,croissant,Kruvasan,fırın,adet,35.00,Croissant,,100,60

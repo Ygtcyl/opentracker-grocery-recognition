@@ -1,0 +1,10 @@
+config.ini
+*.db
+logs/
+receipts/
+models/
+runs/
+datasets/
+jasper/jdbc/*.jar
+__pycache__/
+venv/

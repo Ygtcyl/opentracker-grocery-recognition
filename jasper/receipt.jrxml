@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OpenTracker receipt – JasperReports 6.x format (80 mm thermal paper).
+     Open in Jaspersoft Studio 6.x, set a MySQL data adapter, preview with SESSION_ID. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="receipt" pageWidth="226" pageHeight="842" columnWidth="206"
+              leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10"
+              whenNoDataType="AllSectionsNoDetail" isIgnorePagination="true">
+	<parameter name="SESSION_ID" class="java.lang.String"/>
+	<parameter name="STORE_NAME" class="java.lang.String">
+		<defaultValueExpression><![CDATA["OpenTracker Market"]]></defaultValueExpression>
+	</parameter>
+	<queryString language="SQL">
+		<![CDATA[SELECT s.session_code, s.ended_at, s.item_count, s.total_amount,
+       COALESCE(p.name, si.detected_label) AS product_name,
+       SUM(si.quantity) AS quantity, si.unit_price AS unit_price,
+       SUM(si.line_total) AS line_total
+FROM checkout_session s
+JOIN session_item si ON si.session_id = s.id
+LEFT JOIN product p ON p.id = si.product_id
+WHERE s.id = $P{SESSION_ID}
+GROUP BY s.id, s.session_code, s.ended_at, s.item_count, s.total_amount,
+         COALESCE(p.name, si.detected_label), si.unit_price
+ORDER BY MIN(si.id)]]>
+	</queryString>
+	<field name="session_code" class="java.lang.String"/>
+	<field name="ended_at" class="java.sql.Timestamp"/>
+	<field name="item_count" class="java.lang.Integer"/>
+	<field name="total_amount" class="java.math.BigDecimal"/>
+	<field name="product_name" class="java.lang.String"/>
+	<field name="quantity" class="java.math.BigDecimal"/>
+	<field name="unit_price" class="java.math.BigDecimal"/>
+	<field name="line_total" class="java.math.BigDecimal"/>
+	<title>
+		<band height="70">
+			<textField>
+				<reportElement x="0" y="0" width="206" height="18"/>
+				<textElement textAlignment="Center"><font size="12" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{STORE_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="18" width="206" height="14"/>
+				<textElement textAlignment="Center"><font size="9"/></textElement>
+				<text><![CDATA[Self-Checkout Fişi]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="36" width="206" height="12"/>
+				<textElement><font size="8"/></textElement>
+				<textFieldExpression><![CDATA["Fiş no: " + $F{session_code}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd.MM.yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement x="0" y="48" width="206" height="12"/>
+				<textElement><font size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{ended_at}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="66" width="206" height="1"/>
+				<graphicElement><pen lineStyle="Dashed"/></graphicElement>
+			</line>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="16">
+			<staticText>
+				<reportElement x="0" y="0" width="90" height="14"/>
+				<textElement><font size="8" isBold="true"/></textElement>
+				<text><![CDATA[Ürün]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="0" width="26" height="14"/>
+				<textElement textAlignment="Right"><font size="8" isBold="true"/></textElement>
+				<text><![CDATA[Adet]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="116" y="0" width="45" height="14"/>
+				<textElement textAlignment="Right"><font size="8" isBold="true"/></textElement>
+				<text><![CDATA[Birim]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="161" y="0" width="45" height="14"/>
+				<textElement textAlignment="Right"><font size="8" isBold="true"/></textElement>
+				<text><![CDATA[Tutar]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="13">
+			<textField>
+				<reportElement x="0" y="0" width="90" height="13"/>
+				<textElement><font size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{product_name}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="90" y="0" width="26" height="13"/>
+				<textElement textAlignment="Right"><font size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="116" y="0" width="45" height="13"/>
+				<textElement textAlignment="Right"><font size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{unit_price}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="161" y="0" width="45" height="13"/>
+				<textElement textAlignment="Right"><font size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{line_total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="60">
+			<line>
+				<reportElement x="0" y="4" width="206" height="1"/>
+				<graphicElement><pen lineStyle="Dashed"/></graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="0" y="10" width="120" height="16"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[TOPLAM (TL)]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="120" y="10" width="86" height="16"/>
+				<textElement textAlignment="Right"><font size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{total_amount}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="28" width="206" height="12"/>
+				<textElement><font size="8"/></textElement>
+				<textFieldExpression><![CDATA["Ürün sayısı: " + $F{item_count}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="44" width="206" height="14"/>
+				<textElement textAlignment="Center"><font size="8"/></textElement>
+				<text><![CDATA[Teşekkür ederiz!]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

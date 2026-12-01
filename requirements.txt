@@ -1,0 +1,10 @@
+ultralytics>=8.4
+scikit-learn>=1.4
+joblib
+opencv-python
+pymysql>=1.1
+pyyaml
+numpy
+lap
+# optional, for PDF receipts with Jasper (needs Java 11+):
+# pyreportjasper
