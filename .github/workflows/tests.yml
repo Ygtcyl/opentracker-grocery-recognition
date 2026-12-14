@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        # ultralytics/torch are not needed: tests use the fake detector and SQLite
+        run: pip install scikit-learn numpy joblib pyyaml opencv-python-headless pymysql
+      - name: Run tests
+        run: python -m unittest discover -v tests
