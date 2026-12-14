@@ -22,32 +22,32 @@ Sprint 3'te tüm kod tek commit'le `main`'e eklendi; inceleme ve katkı izi kalm
 
 ## Sprint backlog
 
-| # | Görev | Sahibi | İnceleyen | WBS / Gereksinim | Bitiş |
+| Issue | Görev | Sahibi | İnceleyen | WBS / Gereksinim | Bitiş |
 |---|---|---|---|---|---|
-| 1 | Bilinmeyen nesne – karar tarafı | Harun İlker Kaya | Civancan Aktaş | J · FR-12, NFR-04 | 17 Ara |
-| 2 | Bilinmeyen nesne – back-end, log, DB, fiş, ekran | Mert Önder | Harun İlker Kaya | J · FR-12, UC-03 | 17 Ara |
-| 3 | Kadrajdan çıkıp geri giren ürünün çift sayılmaması | Civancan Aktaş | Mert Önder | J · FR-13 | 17 Ara |
-| 4 | MySQL üzerinde doğrulama | Mert Önder | Mert Ali Maden | I · FR-10 | 16 Ara |
-| 5 | Jasper PDF fişin tamamlanması | Mert Önder | Yiğit Çaylı | I · FR-11 | 18 Ara |
-| 6 | ML borcu: sebze sınıfları, false positive, kamera test seti | Civancan Aktaş (+ Harun) | Harun İlker Kaya | H/I · NFR-01, ML-03, TC-18 | 18 Ara |
-| 7 | Kaynak ölçümü ve grafikler | Mert Ali Maden | Civancan Aktaş | K · NFR-06, SC6 | 19 Ara |
-| 8 | Optimizasyon denemeleri | Harun İlker Kaya | Mert Ali Maden | K · R2 | 19 Ara |
-| 9 | Manuel testler TC-01…TC-18 | Mert Ali Maden | Yiğit Çaylı | I · §5.4 | 19 Ara (J sonrası tekrar 21 Ara) |
-| 10 | Geriye dönük kod incelemesi | Herkes | – | NFR-07 | 16 Ara |
-| 11 | Public test hazırlığı | Yiğit Çaylı | Mert Ali Maden | L · R3 | 17 Ara |
-| 12 | Public test ve geri bildirim analizi | Mert Ali Maden (+ Yiğit) | – | M · SC5 | 21 Ara |
-| 13 | Doküman düzeltmeleri (teknik doküman v1.1, README) | Mert Ali Maden | Yiğit Çaylı | N | 22 Ara |
-| 14 | Repo süreci (bu PR) | Yiğit Çaylı | – | 1.4 | 14 Ara |
+| #2 | Bilinmeyen nesne – karar tarafı | Harun İlker Kaya | Civancan Aktaş | J · FR-12, NFR-04 | 17 Ara |
+| #3 | Bilinmeyen nesne – back-end, log, DB, fiş, ekran | Mert Önder | Harun İlker Kaya | J · FR-12, UC-03 | 17 Ara |
+| #4 | Kadrajdan çıkıp geri giren ürünün çift sayılmaması | Civancan Aktaş | Mert Önder | J · FR-13 | 17 Ara |
+| #5 | MySQL üzerinde doğrulama | Mert Önder | Mert Ali Maden | I · FR-10 | 16 Ara |
+| #6 | Jasper PDF fişin tamamlanması | Mert Önder | Yiğit Çaylı | I · FR-11 | 18 Ara |
+| #7 | ML borcu: sebze sınıfları, false positive, kamera test seti | Civancan Aktaş (+ Harun) | Harun İlker Kaya | H/I · NFR-01, ML-03, TC-18 | 18 Ara |
+| #8 | Kaynak ölçümü ve grafikler | Mert Ali Maden | Civancan Aktaş | K · NFR-06, SC6 | 19 Ara |
+| #9 | Optimizasyon denemeleri | Harun İlker Kaya | Mert Ali Maden | K · R2 | 19 Ara |
+| #10 | Manuel testler TC-01…TC-18 | Mert Ali Maden | Yiğit Çaylı | I · §5.4 | 19 Ara (J sonrası tekrar 21 Ara) |
+| #11 | Geriye dönük kod incelemesi | Herkes | – | NFR-07 | 16 Ara |
+| #12 | Public test hazırlığı | Yiğit Çaylı | Mert Ali Maden | L · R3 | 17 Ara |
+| #13 | Public test ve geri bildirim analizi | Mert Ali Maden (+ Yiğit) | – | M · SC5 | 21 Ara |
+| #14 | Doküman düzeltmeleri (teknik doküman v1.1, README) | Mert Ali Maden | Yiğit Çaylı | N | 22 Ara |
+| #15 | Repo süreci (bu PR) | Yiğit Çaylı | – | 1.4 | 14 Ara |
 
 ## Takvim
 
 | Tarih | İş |
 |---|---|
 | 14 Ara (Pzt) | Sprint planlama, repo süreci, Issue'lar |
-| 15–17 Ara | J (#1–#3), MySQL (#4), kod incelemesi (#10), public test hazırlığı (#11) |
-| 18–19 Ara | K (#7–#8), Jasper (#5), ML borcu (#6), manuel testler (#9) |
+| 15–17 Ara | J (#2–#4), MySQL (#5), kod incelemesi (#11), public test hazırlığı (#12) |
+| 18–19 Ara | K (#8–#9), Jasper (#6), ML borcu (#7), manuel testler (#10) |
 | 20 Ara (Cmt) | Yedek gün (risk R5) |
-| 21 Ara (Pzt) | Public test (#12), J sonrası regresyon testleri |
+| 21 Ara (Pzt) | Public test (#13), J sonrası regresyon testleri |
 | 22 Ara (Sal) | Final sunumu · Sprint review |
 | 22–24 Ara | Closure report, retrospektif |
 | 25 Ara (Cum) 21:00 | SABİS teslimi |
@@ -56,7 +56,7 @@ Sprint 3'te tüm kod tek commit'le `main`'e eklendi; inceleme ve katkı izi kalm
 
 | Risk | Önlem |
 |---|---|
-| R5 – takvim (tampon 1 gün, sunum 22 Ara) | J işleri paralel; 20 Ara yedek; #5 Jasper 19 Ara'da bitmezse metin fiş + değişiklik kaydı |
-| R3 – public test katılımcısı | #11'de 17 Ara'ya kadar en az 8 kişi listesi; sınıf arkadaşları yedek |
-| R1 – gerçek kamerada doğruluk < %85 | #6'da TC-18 sonucu düşükse kataloğu iyi tanınan ürünlere daraltma (plan R1) |
+| R5 – takvim (tampon 1 gün, sunum 22 Ara) | J işleri paralel; 20 Ara yedek; #6 Jasper 18 Ara akşamına kadar bitmezse metin fiş + değişiklik kaydı |
+| R3 – public test katılımcısı | #12'de 17 Ara'ya kadar en az 8 kişi listesi; sınıf arkadaşları yedek |
+| R1 – gerçek kamerada doğruluk < %85 | #7'de TC-18 sonucu düşükse kataloğu iyi tanınan ürünlere daraltma (plan R1) |
 | R6 – üye müsait değil | Her işin bir inceleyeni var; inceleyen yedek sahibi olur |
